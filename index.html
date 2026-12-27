@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="cobalt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kd-portfolio-theme');
+        var theme = saved === 'obsidian' ? 'obsidian' : 'cobalt';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = theme === 'obsidian' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'cobalt';
+      }
+    })();
+  </script>
+  <title>Kshitiz Dixit — Associate Data Engineer | Microsoft Fabric • SQL • Snowflake</title>
+  <meta name="description"
+    content="Portfolio of Kshitiz Dixit, Associate Data Engineer specializing in Microsoft Fabric, SQL, Snowflake, Azure Data Factory, and Power BI. Production ETL/ELT pipelines, ~160-table warehousing, and US client data platforms." />
+  <meta name="author" content="Kshitiz Dixit" />
+  <meta name="theme-color" content="#273338" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kshitiz Dixit — Associate Data Engineer" />
+  <meta property="og:description"
+    content="Data pipelines & cloud warehouses that outsmart messy source systems. Microsoft Fabric, SQL, Snowflake, ADF, and Power BI." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kshitiz Dixit — Associate Data Engineer" />
+  <meta name="twitter:description"
+    content="Building production ETL/ELT pipelines, ~160-table Microsoft Fabric warehousing, and BI-ready data platforms for US clients." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
