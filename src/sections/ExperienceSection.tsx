@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Award, GraduationCap } from 'lucide-react';
+import { Award, ExternalLink, FileText, GraduationCap } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   CERTIFICATIONS,
@@ -222,12 +222,53 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                 {CERTIFICATIONS.map((cert) => (
                   <div
                     key={cert.id}
-                    className="border border-line-dark bg-dark-panel-alt p-4 space-y-1"
+                    className="border border-line-dark bg-dark-panel-alt p-4 space-y-2.5"
                   >
-                    <p className="font-bold text-sm text-dark-fg">{cert.title}</p>
-                    <p className="font-mono text-[11px] text-dark-muted">
-                      {cert.issuer} • {cert.date}
-                    </p>
+                    <div className="space-y-1">
+                      <p className="font-bold text-sm sm:text-[15px] text-dark-fg leading-snug">
+                        {cert.title}
+                      </p>
+                      <p className="font-mono text-[11px] text-dark-muted">
+                        {cert.issuer} • Issued {cert.date}
+                        {cert.expires ? ` • Expires ${cert.expires}` : ''}
+                      </p>
+                    </div>
+
+                    {(cert.credentialId || cert.certificationNumber) && (
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-dark-muted tabular-nums-strict">
+                        {cert.credentialId && <span>ID: {cert.credentialId}</span>}
+                        {cert.certificationNumber && (
+                          <span>Cert #: {cert.certificationNumber}</span>
+                        )}
+                      </div>
+                    )}
+
+                    {(cert.credentialUrl || cert.certificatePath) && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {cert.credentialUrl && (
+                          <a
+                            href={cert.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 border border-dark-fg px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-dark-fg hover:bg-dark-fg hover:text-dark-panel transition-colors"
+                          >
+                            <span>VERIFY CREDENTIAL</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        )}
+                        {cert.certificatePath && (
+                          <a
+                            href={cert.certificatePath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 border border-line-dark px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-dark-muted hover:border-dark-fg hover:text-dark-fg transition-colors"
+                          >
+                            <FileText className="w-3 h-3" aria-hidden="true" />
+                            <span>VIEW PDF</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -140,7 +140,11 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
+  expires?: string;
+  credentialId?: string;
+  certificationNumber?: string;
   credentialUrl?: string;
+  certificatePath?: string;
 }
 
 export type SkillTier = 'PRIMARY' | 'ENGINEERING' | 'EXPOSURE';
@@ -771,7 +775,19 @@ export const EDUCATION: EducationItem[] = [
 
 // Conditional certifications array: renders automatically in 4://EXPERIENCE only when non-empty.
 // Add verified certifications here in one line after passing.
-export const CERTIFICATIONS: CertificationItem[] = [];
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'ms-fabric-data-engineer-associate',
+    title: 'Microsoft Certified: Fabric Data Engineer Associate',
+    issuer: 'Microsoft',
+    date: '29 Dec 2026',
+    expires: '30 Dec 2027',
+    credentialId: '8C9C45174B19ED2A',
+    certificationNumber: '874D45-E5X580',
+    credentialUrl:
+      'https://learn.microsoft.com/en-gb/users/kshitijdixit-4454/credentials/certification/fabric-data-engineer-associate',
+  },
+];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {

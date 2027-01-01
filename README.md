@@ -28,7 +28,7 @@ All copy, metrics, pipeline code tabs, experience history, skills, GitHub repos,
 - **`KPI_METRICS`**, **`PILLARS`**, **`ARCHITECTURE_STAGES`**, **`CODE_TABS`**: Hero KPI strip, USP pillars, pipeline explorer, and code snippets.
 - **`CASE_STUDIES`** & **`GITHUB_REPOS`**: Anonymized US client case studies and editable public repo links.
 - **`EXPERIENCE_HISTORY`** & **`EDUCATION`**: Career ladder (remember to confirm the exact legal entity name vs. payslip for Venture7 Technology if needed).
-- **`CERTIFICATIONS`**: Currently `[]`. Add a `CertificationItem` object after passing a certification and the section renders automatically.
+- **`CERTIFICATIONS`**: Verified certifications rendered automatically in `4://EXPERIENCE` (currently includes Microsoft Certified: Fabric Data Engineer Associate).
 - **`SKILL_GROUPS`** & **`FAQ_ITEMS`**: Honest tiered skills matrix and recruiter diagnostic accordion.
 
 ## Replacing Resume Files (`public/resume/`)
