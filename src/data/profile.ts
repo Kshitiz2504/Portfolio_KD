@@ -170,15 +170,13 @@ export interface FaqItem {
 }
 
 export interface ResumeEdition {
-  id: 'slate' | 'iim';
+  id: 'resume' | 'cover-letter';
   code: string;
   title: string;
   subtitle: string;
   description: string;
   pdfPath: string;
-  docxPath: string;
   pdfFilename: string;
-  docxFilename: string;
 }
 
 export const PROFILE = {
@@ -902,33 +900,29 @@ export const FAQ_ITEMS: FaqItem[] = [
     code: 'Q06',
     question: 'How can I inspect your code or download a formatted resume?',
     answer:
-      'Visit github.com/dixitkshitiz25oncloud for public repositories, or click "RESUME" in the header / command palette (Cmd/Ctrl + K) to open the Dual-Format Resume Modal featuring both Slate-Blue and IIM Classic Serif editions in PDF and DOCX.',
+      'Visit github.com/dixitkshitiz25oncloud for public repositories, or click "RESUME" in the header / command palette (Cmd/Ctrl + K) to preview and download my Resume and Cover Letter PDFs (including Microsoft Certified: Fabric Data Engineer Associate details).',
   },
 ];
 
 export const RESUME_EDITIONS: ResumeEdition[] = [
   {
-    id: 'slate',
-    code: 'ED://01',
-    title: 'Slate-Blue Edition',
-    subtitle: 'Modern Technical Layout',
+    id: 'resume',
+    code: 'DOC://01',
+    title: 'Resume',
+    subtitle: 'Data Engineering — 1-Page PDF',
     description:
-      'Clean contemporary layout optimized for engineering hiring managers and technical screening.',
-    pdfPath: './resume/Kshitiz_Dixit_Resume_Data_Engineering_Slate.pdf',
-    docxPath: './resume/Kshitiz_Dixit_Resume_Data_Engineering_Slate.docx',
-    pdfFilename: 'Kshitiz_Dixit_Resume_Data_Engineering_Slate.pdf',
-    docxFilename: 'Kshitiz_Dixit_Resume_Data_Engineering_Slate.docx',
+      'Updated classic serif resume highlighting Microsoft Fabric warehousing (~160 tables), 10 production ETL/ELT pipelines, US client ownership, and Microsoft Certified: Fabric Data Engineer Associate.',
+    pdfPath: './resume/Kshitiz_Dixit_Resume_Data_Engineering.pdf',
+    pdfFilename: 'Kshitiz_Dixit_Resume_Data_Engineering.pdf',
   },
   {
-    id: 'iim',
-    code: 'ED://02',
-    title: 'IIM Classic Serif Edition',
-    subtitle: 'Executive & ATS-Focused Layout',
+    id: 'cover-letter',
+    code: 'DOC://02',
+    title: 'Cover Letter',
+    subtitle: 'Data Engineer / Fabric — 1-Page PDF',
     description:
-      'High-density classic serif format tailored for enterprise recruiters, ATS parsers, and consulting panels.',
-    pdfPath: './resume/Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.pdf',
-    docxPath: './resume/Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.docx',
-    pdfFilename: 'Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.pdf',
-    docxFilename: 'Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.docx',
+      'Targeted cover letter summarizing technical delivery, automation impact, rapid career progression, and Microsoft Certified: Fabric Data Engineer Associate credentials.',
+    pdfPath: './resume/Kshitiz_Dixit_Cover_Letter_Data_Engineering.pdf',
+    pdfFilename: 'Kshitiz_Dixit_Cover_Letter_Data_Engineering.pdf',
   },
 ];

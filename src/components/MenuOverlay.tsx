@@ -178,7 +178,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
               >
                 <span className="inline-flex items-center gap-2">
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>DUAL-FORMAT RESUME</span>
+                  <span>RESUME &amp; COVER LETTER</span>
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>

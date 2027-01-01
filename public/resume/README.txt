@@ -1,12 +1,7 @@
-Drop your compiled resume files in this folder using these exact filenames:
+Documents served by the Resume & Cover Letter modal:
 
-Slate-Blue Edition:
-  - Kshitiz_Dixit_Resume_Data_Engineering_Slate.pdf
-  - Kshitiz_Dixit_Resume_Data_Engineering_Slate.docx
+  - Kshitiz_Dixit_Resume_Data_Engineering.pdf
+  - Kshitiz_Dixit_Cover_Letter_Data_Engineering.pdf
 
-IIM Classic Serif Edition:
-  - Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.pdf
-  - Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.docx
-
-The Dual-Format Resume Modal automatically detects whether these files are available
-and displays a clean preview/status fallback message until they are added.
+Both documents include the Microsoft Certified: Fabric Data Engineer Associate
+certification (Credential ID: 8C9C45174B19ED2A, Cert #: 874D45-E5X580).

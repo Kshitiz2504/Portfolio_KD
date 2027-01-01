@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, FileText, Info, X } from 'lucide-react';
+import { Download, ExternalLink, Info, X } from 'lucide-react';
 import { PROFILE, RESUME_EDITIONS, type ResumeEdition } from '../data/profile';
 import { attachDialogLightDismiss } from '../utils/dialog';
 
@@ -8,7 +8,7 @@ interface ResumeModalProps {
   onClose: () => void;
 }
 
-type AvailabilityMap = Record<string, { pdf: boolean | null; docx: boolean | null }>;
+type AvailabilityMap = Record<string, { pdf: boolean | null }>;
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -59,8 +59,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
     (async () => {
       const next: AvailabilityMap = {};
       for (const ed of RESUME_EDITIONS) {
-        const [pdf, docx] = await Promise.all([checkFile(ed.pdfPath), checkFile(ed.docxPath)]);
-        next[ed.id] = { pdf, docx };
+        const pdf = await checkFile(ed.pdfPath);
+        next[ed.id] = { pdf };
       }
       if (!cancelled) setAvailability(next);
     })();
@@ -85,10 +85,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
         <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-line-light bg-dark-panel text-dark-fg">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-dark-muted">
-              DOC://DUAL_FORMAT_RESUME
+              DOC://RESUME_AND_COVER_LETTER
             </p>
             <h1 id="resume-modal-title" className="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">
-              Download Resume — {PROFILE.name}
+              Resume &amp; Cover Letter — {PROFILE.name}
             </h1>
           </div>
           <button
@@ -148,15 +148,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-brand bg-brand text-brand-fg hover:bg-brand-hover font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>PDF</span>
+                      <span>DOWNLOAD PDF</span>
                     </a>
                     <a
-                      href={edition.docxPath}
-                      download={edition.docxFilename}
+                      href={edition.pdfPath}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-brand bg-canvas text-ink hover:bg-brand hover:text-brand-fg font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
                     >
-                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>DOCX</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>OPEN PDF</span>
                     </a>
                   </div>
                   <p className="font-mono text-[10px] text-ink-muted break-all">
@@ -184,18 +185,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             <iframe
               src={previewEdition.pdfPath}
               title={`${previewEdition.title} PDF Preview`}
-              className="w-full h-[360px] border border-line-light bg-white"
+              className="w-full h-[460px] border border-line-light bg-white"
             />
           ) : (
             <div className="border border-line-light bg-surface-tint p-5 sm:p-6 flex items-start gap-3.5">
               <Info className="w-5 h-5 text-ink shrink-0 mt-0.5" aria-hidden="true" />
               <div className="space-y-2 text-sm">
                 <p className="font-semibold">
-                  Resume files have not been placed in <code className="font-mono text-xs">public/resume/</code> yet.
+                  Document preview is unavailable right now.
                 </p>
                 <p className="text-ink-muted leading-relaxed">
-                  Drop the compiled PDF and DOCX editions into <code className="font-mono text-xs">public/resume/</code> with
-                  the exact filenames shown above to enable instant downloads and inline PDF preview. In the meantime, you can reach{' '}
+                  Ensure <code className="font-mono text-xs">{previewEdition.pdfFilename}</code> is present in{' '}
+                  <code className="font-mono text-xs">public/resume/</code>, or reach{' '}
                   <a
                     href={`mailto:${PROFILE.email}`}
                     className="underline font-medium hover:opacity-80"

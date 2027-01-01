@@ -88,8 +88,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'act-resume',
         group: 'ACTIONS',
         code: 'CMD://RES',
-        label: 'Open Dual-Format Resume Downloads',
-        hint: 'PDF / DOCX',
+        label: 'Open Resume & Cover Letter',
+        hint: 'PDF',
         icon: <FileText className="w-3.5 h-3.5" aria-hidden="true" />,
         run: () => {
           onClose();

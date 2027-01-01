@@ -4,7 +4,7 @@ High-contrast Swiss-editorial portfolio website built with **React 18**, **Vite*
 
 - **Default Theme:** Editorial Slate + Glacier Blue (`#FFFFFF` crisp white + `#273338` slate + `#1D6FA5` / `#58B4EB` glacier blue micro-accents)
 - **Alternate Theme Toggle:** Obsidian Dark (`#06090F` / `#22D3EE`)
-- **Interactive Features:** 60fps HTML5 Canvas Pixel Wave with cursor ripple & pause/play control, Interactive Pipeline Explorer (`SIMULATE BATCH RUN`), Cursor-tracking crosshair cards, Fullscreen Cobalt Menu Overlay, `Cmd/Ctrl + K` Command Palette, Cross-section Skill Highlighting, Dual-Format Resume Modal, Diagnostic FAQ Accordion, and Validated Contact Form.
+- **Interactive Features:** 60fps HTML5 Canvas Pixel Wave with cursor ripple & pause/play control, Interactive Pipeline Explorer (`SIMULATE BATCH RUN`), Cursor-tracking crosshair cards, Fullscreen Cobalt Menu Overlay, `Cmd/Ctrl + K` Command Palette, Cross-section Skill Highlighting, Resume & Cover Letter Modal, Diagnostic FAQ Accordion, and Validated Contact Form.
 
 ## Local Development
 
@@ -31,16 +31,14 @@ All copy, metrics, pipeline code tabs, experience history, skills, GitHub repos,
 - **`CERTIFICATIONS`**: Verified certifications rendered automatically in `4://EXPERIENCE` (currently includes Microsoft Certified: Fabric Data Engineer Associate).
 - **`SKILL_GROUPS`** & **`FAQ_ITEMS`**: Honest tiered skills matrix and recruiter diagnostic accordion.
 
-## Replacing Resume Files (`public/resume/`)
+## Resume & Cover Letter (`public/resume/`)
 
-Place your compiled resume editions inside `public/resume/` using these exact filenames:
+The modal serves these two 1-page PDF documents (both updated with **Microsoft Certified: Fabric Data Engineer Associate**):
 
-- `Kshitiz_Dixit_Resume_Data_Engineering_Slate.pdf`
-- `Kshitiz_Dixit_Resume_Data_Engineering_Slate.docx`
-- `Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.pdf`
-- `Kshitiz_Dixit_Resume_Data_Engineering_IIM_Classic.docx`
+- `Kshitiz_Dixit_Resume_Data_Engineering.pdf`
+- `Kshitiz_Dixit_Cover_Letter_Data_Engineering.pdf`
 
-The Dual-Format Resume Modal automatically detects when those files exist and enables inline PDF preview and direct downloads (displaying a clean fallback notice until they are added).
+Both are previewed inline and available for direct download or opening in a new tab.
 
 ## Adding Animated Media Loops (`<MediaLoop />`)
 
